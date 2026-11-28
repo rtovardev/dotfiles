@@ -1,0 +1,4 @@
+# Copia este archivo a ~/.config/zsh/local.zsh (queda fuera de Git).
+# .zshrc lo carga después del bloque que pone vim/nvim, así que esto gana.
+export EDITOR="cursor --wait"
+export VISUAL="$EDITOR"

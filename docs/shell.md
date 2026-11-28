@@ -5,14 +5,13 @@
 1. `.zshenv` carga variables privadas opcionales desde `env.local.zsh`.
 2. `.zprofile` prepara el entorno de login.
 3. `.zshrc` carga el inicio rápido de p10k y el entorno compartido.
-4. Oh My Zsh carga el plugin `git` e inicializa las completions.
-5. Se cargan WTP, Atuin, completions de Bun y atajos propios.
+4. Oh My Zsh carga los plugins `git`, `zsh-autosuggestions` y
+   `zsh-syntax-highlighting`, e inicializa las completions.
+5. Se cargan Atuin, completions de Bun y atajos propios.
 6. Se elige el editor, se ajusta el historial y se carga `.p10k.zsh`.
-7. Se cargan ajustes locales opcionales y el resaltado de sintaxis al final.
+7. Se cargan ajustes locales opcionales (`~/.config/zsh/local.zsh`).
 
-El resaltado usa la instalación custom de Oh My Zsh, con Homebrew como
-alternativa. Se carga una sola copia. El plugin `git` conserva sus aliases
-y funciones. Oh My Zsh realiza `compinit`; las integraciones no lo duplican.
+El plugin `git` conserva sus aliases y funciones. Oh My Zsh realiza `compinit`.
 
 ## Entorno e historial
 
@@ -20,9 +19,10 @@ y funciones. Oh My Zsh realiza `compinit`; las integraciones no lo duplican.
 de `PATH`. Reconoce Homebrew, Go, Bun, .NET, Rust/rustup, Java 21, Railway,
 Composio y ejecutables personales. Preparar las rutas no instala programas.
 
-`EDITOR` y `VISUAL` usan Vim por SSH. Localmente prefieren Neovim si está
-instalado, después Helix y finalmente Vim. La configuración de Neovim no está
-incluida. `SSH_AUTH_SOCK` conserva el valor recibido del entorno.
+`EDITOR` y `VISUAL` en `.zshrc` usan Vim por SSH y, en local, Neovim si está
+instalado, o Vim. En esta Mac se sobreescriben a `cursor --wait` desde
+`~/.config/zsh/local.zsh` (ver `zsh/local.zsh.example`). Ese archivo queda
+fuera de Git. `SSH_AUTH_SOCK` conserva el valor recibido del entorno.
 
 Atuin se inicializa si está disponible. Sus preferencias viven en el repo;
 historial, claves y cuentas permanecen fuera. Zsh mantiene desactivadas las
@@ -34,7 +34,6 @@ sincroniza el historial.
 | Atajo | Comando |
 |---|---|
 | `lg` | Lazygit |
-| `t` / `tb` | TTT / terminal-browser |
 | `opencode-personal` / `opencode-trabajo` | OpenCode con directorios de datos separados |
 
 ## Atajos de agentes
@@ -59,5 +58,5 @@ Usa `~/.config/zsh/env.local.zsh` para variables de todas las shells y
 `~/.config/zsh/local.zsh` para ajustes interactivos. Son opcionales y quedan
 fuera de Git. El segundo se carga antes del resaltado.
 
-Hooks que reescriben comandos, como lean-ctx, pueden cargarse explícitamente
-desde ese archivo local; no se cargan por defecto desde dotfiles.
+lean-ctx ya no forma parte del flujo de Cursor en esta Mac; su regla global
+se retiró el 28 de noviembre de 2026.

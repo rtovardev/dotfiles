@@ -1,6 +1,3 @@
-if (( $+commands[wtp] )); then
-  eval "$(wtp shell-init zsh)"
-fi
 if (( $+commands[atuin] )); then
   eval "$(atuin init zsh)"
 fi

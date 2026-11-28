@@ -27,8 +27,8 @@ fi
   local -a additions
   for directory in \
     "$HOME/bin" "$HOME/.local/bin" "$HOME/go/bin" \
-    "$HOME/.antigravity-ide/antigravity-ide/bin" "$HOME/.mavis/bin" \
-    "$HOME/.bun/bin" "$HOME/.composio" "$HOME/.atuin/bin" \
+    "$HOME/.antigravity-ide/antigravity-ide/bin" \
+    "$HOME/.bun/bin" "$HOME/.composio" \
     "$HOME/.dotnet" "$HOME/.dotnet/tools" "$HOME/.cargo/bin" \
     "${HOMEBREW_PREFIX:-/opt/homebrew}/opt/rustup/bin" \
     "${JAVA_HOME:-$HOME/.no-java}/bin" "$HOME/.railway/bin"; do
